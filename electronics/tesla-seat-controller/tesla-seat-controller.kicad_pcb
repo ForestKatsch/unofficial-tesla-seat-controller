@@ -5256,7 +5256,7 @@
 				)
 			)
 		)
-		(property "Value" "Motor B"
+		(property "Value" "Motor D"
 			(at 2.5 3.5 0)
 			(layer "F.Fab")
 			(uuid "972dad59-1aeb-4929-96b4-96b207278599")
@@ -14918,7 +14918,7 @@
 				)
 			)
 		)
-		(property "Value" "Motor A"
+		(property "Value" "Motor C"
 			(at 2.5 3.5 0)
 			(layer "F.Fab")
 			(uuid "ab1762ac-ce1f-48d7-89cf-2d836dc94087")

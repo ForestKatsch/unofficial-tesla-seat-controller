@@ -3901,7 +3901,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "Motor A"
+		(property "Value" "${MOTOR_A}"
 			(at 229.87 63.5001 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4733,7 +4733,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "Motor B"
+		(property "Value" "${MOTOR_B}"
 			(at 229.87 40.6399 0)
 			(show_name no)
 			(do_not_autoplace no)
