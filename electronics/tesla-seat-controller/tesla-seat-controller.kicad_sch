@@ -5440,6 +5440,12 @@
 		(uuid "676130cf-ca24-45a6-91c3-008829e422c0")
 	)
 	(junction
+		(at 39.37 46.99)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "6907be6d-5e2f-4fae-b242-0817fbab3d0e")
+	)
+	(junction
 		(at 27.94 39.37)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -5452,6 +5458,12 @@
 		(uuid "725aeebb-9af9-4e03-b8d4-c3c18009117e")
 	)
 	(junction
+		(at 30.48 121.92)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "7c6da3a9-ce66-427e-801f-2d5ed32026d5")
+	)
+	(junction
 		(at 245.11 96.52)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -5462,6 +5474,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "921f50d1-0bc1-4672-b9de-0a76c6243f3b")
+	)
+	(junction
+		(at 33.02 132.08)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "94fe5a07-4f80-4c8b-b821-d55a7d52f498")
 	)
 	(junction
 		(at 256.54 54.61)
@@ -5612,10 +5630,6 @@
 		(uuid "2dec49cc-8028-44b0-bb59-70e6be1b4882")
 	)
 	(no_connect
-		(at 92.71 165.1)
-		(uuid "31ec0183-3ad5-4afc-a83f-8cc5bab4ab7d")
-	)
-	(no_connect
 		(at 92.71 119.38)
 		(uuid "42ea37d8-8572-42ea-9fb6-c7938e34327f")
 	)
@@ -5658,10 +5672,6 @@
 	(no_connect
 		(at 198.12 34.29)
 		(uuid "e3b9aab7-36f7-40a6-afa1-ab8b756edb73")
-	)
-	(no_connect
-		(at 92.71 162.56)
-		(uuid "e8943b41-85af-46ff-8380-536a1eec557e")
 	)
 	(no_connect
 		(at 92.71 129.54)
@@ -5776,6 +5786,16 @@
 			(type default)
 		)
 		(uuid "0c3c2f19-3ebf-4df5-b832-17abe8a1900c")
+	)
+	(wire
+		(pts
+			(xy 30.48 129.54) (xy 30.48 132.08)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0d929669-a86a-4fcb-bc38-7e943e322665")
 	)
 	(wire
 		(pts
@@ -5916,6 +5936,26 @@
 			(type default)
 		)
 		(uuid "196e19f0-c87f-4e25-a2f5-74be002c97d7")
+	)
+	(wire
+		(pts
+			(xy 33.02 133.35) (xy 33.02 132.08)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1f915eb7-5ab2-4dff-9ce4-06d6d54e8d28")
+	)
+	(wire
+		(pts
+			(xy 30.48 121.92) (xy 30.48 124.46)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1fc5d242-82b4-4a9f-ac31-a062f4af1a97")
 	)
 	(wire
 		(pts
@@ -6449,6 +6489,16 @@
 	)
 	(wire
 		(pts
+			(xy 33.02 119.38) (xy 36.83 119.38)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5e789a78-eb3b-4ef7-94fe-ae945941c0ff")
+	)
+	(wire
+		(pts
 			(xy 45.72 33.02) (xy 53.34 33.02)
 		)
 		(stroke
@@ -6466,6 +6516,26 @@
 			(type default)
 		)
 		(uuid "636c8e1c-a2ec-4a1c-834d-64db0e21a3e6")
+	)
+	(wire
+		(pts
+			(xy 30.48 132.08) (xy 33.02 132.08)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "64d4b375-9991-4547-82f1-05f8be58d59c")
+	)
+	(wire
+		(pts
+			(xy 92.71 162.56) (xy 111.76 162.56)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "659e64f5-5a38-4de9-871d-716d1762f660")
 	)
 	(wire
 		(pts
@@ -6709,6 +6779,16 @@
 	)
 	(wire
 		(pts
+			(xy 19.05 121.92) (xy 19.05 119.38)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8594a187-decf-4790-b4d4-643a5b8cee10")
+	)
+	(wire
+		(pts
 			(xy 31.75 99.06) (xy 31.75 101.6)
 		)
 		(stroke
@@ -6869,6 +6949,16 @@
 	)
 	(wire
 		(pts
+			(xy 39.37 46.99) (xy 39.37 49.53)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9312ea70-34b3-4a7e-b3de-daf8aa83afb8")
+	)
+	(wire
+		(pts
 			(xy 248.92 73.66) (xy 248.92 67.31)
 		)
 		(stroke
@@ -6916,16 +7006,6 @@
 			(type default)
 		)
 		(uuid "980d36e6-9b70-4a82-be7a-201bcc272038")
-	)
-	(wire
-		(pts
-			(xy 17.78 121.92) (xy 36.83 121.92)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "98f75665-0d13-4257-8b63-959263a4d511")
 	)
 	(wire
 		(pts
@@ -7179,13 +7259,13 @@
 	)
 	(wire
 		(pts
-			(xy 17.78 119.38) (xy 36.83 119.38)
+			(xy 33.02 132.08) (xy 33.02 119.38)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "bbade166-2b66-4591-99a8-ef918c2f12a0")
+		(uuid "bbc4c621-1e5f-47ed-ac22-39ce61829dab")
 	)
 	(wire
 		(pts
@@ -7449,6 +7529,16 @@
 	)
 	(wire
 		(pts
+			(xy 30.48 121.92) (xy 36.83 121.92)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d2a1be97-7000-4982-b22d-5b8e809607b7")
+	)
+	(wire
+		(pts
 			(xy 218.44 67.31) (xy 218.44 73.66)
 		)
 		(stroke
@@ -7456,6 +7546,16 @@
 			(type default)
 		)
 		(uuid "d59cafa8-829b-49c7-8e4a-d8bc0d003137")
+	)
+	(wire
+		(pts
+			(xy 19.05 121.92) (xy 30.48 121.92)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d7187c1b-605c-488d-a0ad-5da9a71b1eb4")
 	)
 	(wire
 		(pts
@@ -7559,6 +7659,16 @@
 	)
 	(wire
 		(pts
+			(xy 39.37 46.99) (xy 74.93 46.99)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e857b34b-5056-439f-8b93-b830bf5694ee")
+	)
+	(wire
+		(pts
 			(xy 62.23 68.58) (xy 64.77 68.58)
 		)
 		(stroke
@@ -7639,7 +7749,7 @@
 	)
 	(wire
 		(pts
-			(xy 27.94 46.99) (xy 74.93 46.99)
+			(xy 27.94 46.99) (xy 39.37 46.99)
 		)
 		(stroke
 			(width 0)
@@ -7746,6 +7856,16 @@
 			(type default)
 		)
 		(uuid "f8d163bd-0aa8-436f-9ba6-b2261073d036")
+	)
+	(wire
+		(pts
+			(xy 92.71 165.1) (xy 111.76 165.1)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f984249e-6002-47f8-9563-37c9aa02dc08")
 	)
 	(wire
 		(pts
@@ -8007,6 +8127,16 @@
 		)
 		(uuid "6bdd1ed6-6d91-4e81-b5ff-51a37d3e0e2c")
 	)
+	(label "~{CD_FAULT}"
+		(at 111.76 165.1 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "6da544ae-6991-4f96-af38-a8033672ecc3")
+	)
 	(label "SW_BACKREST_TRACK"
 		(at 118.11 101.6 180)
 		(effects
@@ -8106,6 +8236,16 @@
 			(justify left bottom)
 		)
 		(uuid "a64d6c3a-4c91-404c-8a46-d02c6726963e")
+	)
+	(label "~{AB_FAULT}"
+		(at 111.76 162.56 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "a6e1a077-c0c6-4a8d-a89f-aa6c7b872b1e")
 	)
 	(label "C_IN1"
 		(at 111.76 109.22 180)
@@ -8227,16 +8367,6 @@
 		)
 		(uuid "e2c622c7-fa28-4278-8583-fe16880d17e3")
 	)
-	(label "~{CD_FAULT}"
-		(at 17.78 121.92 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "e3c81088-70e0-4144-9877-e3df4d7e8c58")
-	)
 	(label "SWDIO"
 		(at 209.55 29.21 180)
 		(effects
@@ -8266,16 +8396,6 @@
 			(justify left bottom)
 		)
 		(uuid "eb5f6a49-c722-49ff-ac17-fc746e0c58af")
-	)
-	(label "~{AB_FAULT}"
-		(at 17.78 119.38 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "f2eed977-560d-4ecc-99d0-204a870bd6bd")
 	)
 	(symbol
 		(lib_id "Device:C_Small")
@@ -8684,6 +8804,84 @@
 		)
 	)
 	(symbol
+		(lib_id "power:PWR_FLAG")
+		(at 39.37 49.53 0)
+		(mirror x)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "21dd23d1-06e5-4904-b34b-3f3a63de57de")
+		(property "Reference" "#FLG04"
+			(at 39.37 51.435 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "PWR_FLAG"
+			(at 39.37 54.61 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 39.37 49.53 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 39.37 49.53 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Special symbol for telling ERC where power comes from"
+			(at 39.37 49.53 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "138bcb61-c5be-4720-bd11-e55d9ea1b924")
+		)
+		(instances
+			(project "tesla-seat-controller"
+				(path "/87de105c-bd4e-4c53-a8bc-f3ad29be4a44"
+					(reference "#FLG04")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "power:GND")
 		(at 262.89 64.77 0)
 		(unit 1)
@@ -8835,6 +9033,84 @@
 			(project "tesla-seat-controller"
 				(path "/87de105c-bd4e-4c53-a8bc-f3ad29be4a44"
 					(reference "R1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+3V3")
+		(at 19.05 119.38 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "2a721e08-52af-4af7-b3fb-ac597314afe0")
+		(property "Reference" "#PWR010"
+			(at 19.05 123.19 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+3V3"
+			(at 19.05 114.3 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 19.05 119.38 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 19.05 119.38 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+3V3\""
+			(at 19.05 119.38 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "661f0ba5-049f-4c6f-801f-7e9c0f6b0340")
+		)
+		(instances
+			(project "tesla-seat-controller"
+				(path "/87de105c-bd4e-4c53-a8bc-f3ad29be4a44"
+					(reference "#PWR010")
 					(unit 1)
 				)
 			)
@@ -9163,84 +9439,6 @@
 			(project "tesla-seat-controller"
 				(path "/87de105c-bd4e-4c53-a8bc-f3ad29be4a44"
 					(reference "#PWR039")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GNDPWR")
-		(at 247.65 152.4 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "34032c36-bf80-417d-83ba-8b769548f63d")
-		(property "Reference" "#PWR010"
-			(at 247.65 157.48 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GNDPWR"
-			(at 247.523 156.21 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 247.65 153.67 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 247.65 153.67 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GNDPWR\" , global ground"
-			(at 247.65 152.4 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "ea0c2331-28b9-49e9-80ea-a78da90acc4b")
-		)
-		(instances
-			(project "tesla-seat-controller"
-				(path "/87de105c-bd4e-4c53-a8bc-f3ad29be4a44"
-					(reference "#PWR010")
 					(unit 1)
 				)
 			)
@@ -10051,6 +10249,84 @@
 		)
 	)
 	(symbol
+		(lib_id "power:GND")
+		(at 247.65 152.4 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "6ad0c5a9-1fd6-410e-8115-a4d7fed7f6d6")
+		(property "Reference" "#PWR043"
+			(at 247.65 158.75 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 247.65 157.48 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 247.65 152.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 247.65 152.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 247.65 152.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "2379a612-0628-4b18-a60e-388122b7bcb2")
+		)
+		(instances
+			(project "tesla-seat-controller"
+				(path "/87de105c-bd4e-4c53-a8bc-f3ad29be4a44"
+					(reference "#PWR043")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Device:R_Small")
 		(at 116.84 172.72 270)
 		(mirror x)
@@ -10314,7 +10590,7 @@
 				)
 			)
 		)
-		(property "Value" "10A (mini blade)"
+		(property "Value" "15A (mini blade)"
 			(at 30.48 19.05 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11171,6 +11447,88 @@
 		)
 	)
 	(symbol
+		(lib_id "Device:C_Small")
+		(at 30.48 127 0)
+		(mirror y)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "9a08e213-fcfd-470e-97cf-1be3cff3cb2f")
+		(property "Reference" "C31"
+			(at 27.94 125.7362 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "100nF"
+			(at 27.94 128.2762 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
+			(at 30.48 127 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 30.48 127 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Unpolarized capacitor, small symbol"
+			(at 30.48 127 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "023e58c5-156d-41db-af98-88941116bbc7")
+		)
+		(pin "1"
+			(uuid "b7acdee5-7b49-4f0d-bc42-cc95d40d1075")
+		)
+		(instances
+			(project "tesla-seat-controller"
+				(path "/87de105c-bd4e-4c53-a8bc-f3ad29be4a44"
+					(reference "C31")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "power:+1V1")
 		(at 250.19 21.59 0)
 		(unit 1)
@@ -11613,7 +11971,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "NetTie:NetTie-2_SMD_Pad2.0mm"
 			(at 88.9 44.45 0)
 			(hide yes)
 			(show_name no)
@@ -12786,6 +13144,84 @@
 			(project "tesla-seat-controller"
 				(path "/87de105c-bd4e-4c53-a8bc-f3ad29be4a44"
 					(reference "#PWR017")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 33.02 133.35 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "eba93b9d-4dc8-49b3-bf0f-64de51e6fb2b")
+		(property "Reference" "#PWR07"
+			(at 33.02 139.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 33.02 138.43 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 33.02 133.35 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 33.02 133.35 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 33.02 133.35 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "5195f9bc-1183-4928-baa2-5d1a42bcf94b")
+		)
+		(instances
+			(project "tesla-seat-controller"
+				(path "/87de105c-bd4e-4c53-a8bc-f3ad29be4a44"
+					(reference "#PWR07")
 					(unit 1)
 				)
 			)

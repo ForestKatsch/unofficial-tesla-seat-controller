@@ -19,8 +19,12 @@ What is checked:
                    CHx + CHxN complementary pair claimed as two outputs.
   4. pairing:      each motor's two inputs are PWM-capable and share a timer
                    unless the pair is a documented exception.
-  5. tolerance:    ISNS inputs sit on 5 V-tolerant (FT) pins.
-  6. self-test:    the checkers are run against deliberately corrupted pinmaps
+  5. tolerance:    ISNS inputs sit on FT pins (see pinmap.REQUIRE_5V_TOLERANT
+                   for what that does and does not actually guarantee).
+  6. reserved:     pins strapped to a rail for MCU-variant compatibility are not
+                   claimed by firmware, and are still strapped in the schematic.
+                   Skipped if the netlist export was unavailable.
+  7. self-test:    the checkers are run against deliberately corrupted pinmaps
                    and must catch every seeded error, proving the tests can
                    actually fail.
 """
@@ -152,6 +156,25 @@ def check_motor_pairs(pm):
     return errors
 
 
+def check_reserved_pins(pm, nets):
+    """Pins strapped to a rail so one board fits both the plain and -N MCU variant.
+
+    Two ways this can rot: firmware starts using the pin, or someone unhooks the
+    strap in the schematic (which silently costs SWD on an -N part).
+    """
+    errors = []
+    for pin, (net, why) in PM.RESERVED_PINS.items():
+        claimed = sorted(s for s, d in pm.items() if d["pin"] == pin)
+        if claimed:
+            errors.append(f"{pin} is reserved ({why}) but pinmap claims it for {', '.join(claimed)}")
+        if net not in nets:
+            errors.append(f"{pin}: reserved net {net!r} does not exist in the schematic")
+        elif not any(r == MCU_REF and pin_matches(pin, n) for r, n in nets[net]):
+            actual = sorted(n for r, n in nets[net] if r == MCU_REF) or "no U1 pin at all"
+            errors.append(f"{pin}: must be strapped to {net!r} ({why}), but that net has {actual}")
+    return errors
+
+
 def check_5v_tolerance(pm):
     errors = []
     for sig in PM.REQUIRE_5V_TOLERANT:
@@ -179,7 +202,10 @@ def self_test():
 
     def fake_nets():
         nets = {d["net"]: {(MCU_REF, d["pin"])} for d in PM.PINMAP.values()}
-        nets.update({n: set() for n in PM.NON_GPIO_NETS})
+        for n in PM.NON_GPIO_NETS:
+            nets.setdefault(n, set())
+        for pin, (net, _why) in PM.RESERVED_PINS.items():
+            nets.setdefault(net, set()).add((MCU_REF, pin))
         return nets
 
     expect("swapped pins", lambda pm: check_netlist(pm, fake_nets()),
@@ -200,6 +226,11 @@ def self_test():
            lambda pm: pm["A_IN2"].update(timer="TIM3", ch=1, comp=False, af=1))
     expect("ISNS on TT pin", check_5v_tolerance,
            lambda pm: pm["A_ISNS"].update(pin="PA4"))
+    expect("firmware claims a reserved strap pin", lambda pm: check_reserved_pins(pm, fake_nets()),
+           lambda pm: pm["AB_FAULT"].update(pin="PC6"))
+    expect("strap removed from schematic",
+           lambda pm: check_reserved_pins(pm, {n: set() for n in fake_nets()}),
+           lambda pm: None)
     return failures
 
 
@@ -207,6 +238,7 @@ def self_test():
 
 def main():
     failed = False
+    nets = None  # set only if the schematic export succeeds
 
     def report(name, errors):
         nonlocal failed
@@ -220,7 +252,7 @@ def main():
         report("netlist cross-check", ["SKIPPED via PINMAP_SKIP_NETLIST=1 - schematic was NOT verified"])
     else:
         try:
-            nets = export_netlist()
+            nets = export_netlist()  # noqa: F841 - also consumed by check_reserved_pins below
         except FileNotFoundError:
             report("netlist cross-check", ["kicad-cli not found on PATH (install KiCad CLI, or set PINMAP_SKIP_NETLIST=1 to run the other checks)"])
         except subprocess.CalledProcessError as e:
@@ -232,6 +264,8 @@ def main():
     report("conflicts (pins, timer channels, CHx/CHxN)", check_conflicts(PM.PINMAP))
     report("motor pair timer allocation", check_motor_pairs(PM.PINMAP))
     report("5 V tolerance of ISNS inputs", check_5v_tolerance(PM.PINMAP))
+    if nets is not None:
+        report("reserved strap pins (MCU variant compatibility)", check_reserved_pins(PM.PINMAP, nets))
     report("self-test (seeded errors are detected)", self_test())
 
     print("\n" + ("FAILED - pin plan is broken, do not trust firmware assumptions" if failed else "OK - pinmap, schematic, and datasheet all agree"))

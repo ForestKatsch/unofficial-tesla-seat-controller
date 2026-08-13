@@ -16,10 +16,13 @@ Rules encoded here (enforced by test_pinmap.py):
   - a channel and its complementary output (CHx vs CHxN) may not both be
     claimed - they are one output stage on advanced timers, not two PWMs;
   - ADC signals must name the correct ADC_INx channel for the pin;
-  - ISNS inputs must sit on 5 V-tolerant (FT) pins because the DRV8262
-    clamps IPROPI near VREF (~3.3 V) and overshoot must not kill the pin;
+  - ISNS inputs must sit on FT pins (see REQUIRE_5V_TOLERANT for what that
+    does and does not buy you);
   - both inputs of one motor should share a timer (same counter -> identical
     frequency/phase). Motor C is a documented exception, see below.
+  - pins in RESERVED_PINS are hard-strapped to a rail on the board. They must
+    not be claimed as firmware signals, and the schematic must still have them
+    on the expected net.
 
 Timer budget (firmware must configure all PWM timers to the same base
 frequency where a motor spans two timers):
@@ -45,6 +48,10 @@ PINMAP = {
     # DRV8262 U4 ("CD"), PWM inputs
     "C_IN1": dict(pin="PA7",  net="/C_IN1",  role="pwm", timer="TIM14", ch=1, comp=False, af=4),
     "C_IN2": dict(pin="PA8",  net="/C_IN2",  role="pwm", timer="TIM1",  ch=1, comp=False, af=2),
+    # PA10 is UCPD1_DBCC2: a ~5.1k USB-C dead-battery pull-down is active out of
+    # reset until firmware disables it. Harmless (the DRV8262 is held asleep by
+    # the nSLEEP pull-down, and a push-pull AF output swamps 5.1k), but it is why
+    # D_IN1 reads low on a freshly reset, unprogrammed board.
     "D_IN1": dict(pin="PA10", net="/D_IN1",  role="pwm", timer="TIM1",  ch=3, comp=False, af=2),
     "D_IN2": dict(pin="PB3",  net="/D_IN2",  role="pwm", timer="TIM1",  ch=2, comp=False, af=1),
 
@@ -66,8 +73,8 @@ PINMAP = {
     # DRV8262 control / status
     "AB_SLEEP": dict(pin="PB4", net="/~{AB_SLEEP}", role="gpio_out"),
     "CD_SLEEP": dict(pin="PB5", net="/~{CD_SLEEP}", role="gpio_out"),
-    "AB_FAULT": dict(pin="PC6", net="/~{AB_FAULT}", role="gpio_in"),   # open-drain, 10k pull-up on board
-    "CD_FAULT": dict(pin="PC7", net="/~{CD_FAULT}", role="gpio_in"),   # open-drain, 10k pull-up on board
+    "AB_FAULT": dict(pin="PB11", net="/~{AB_FAULT}", role="gpio_in"),  # open-drain, 10k pull-up on board
+    "CD_FAULT": dict(pin="PB12", net="/~{CD_FAULT}", role="gpio_in"),  # open-drain, 10k pull-up on board
 
     # Debug
     "SWDIO": dict(pin="PA13", net="/SWDIO", role="swd"),
@@ -86,6 +93,26 @@ SPLIT_TIMER_OK = {"C"}  # PA7 has no non-complementary TIM1 channel (see module 
 
 # U1 nets that are intentionally not firmware signals.
 NON_GPIO_NETS = {"+3V3", "GND", "/~{RESET}"}
+
+# Pins hard-strapped to a rail so that ONE board accepts either MCU variant.
+# STM32G0B1CBT6 and STM32G0B1CBT6N differ only at pins 30 and 31 (DS13560 Fig. 5):
+#
+#   pin   STM32G0B1CBT6      STM32G0B1CBT6N
+#   30    PC6  (GPIO)        VSS     -> must be grounded
+#   31    PC7  (GPIO)        VDDIO2  -> must be supplied, 1.65-3.6 V
+#
+# On the N part VDDIO2 also supplies PA13/PA14 (SWDIO/SWCLK), PA8, PA10 and PB14
+# - every pin whose datasheet I/O structure ends in "_s". Leaving pin 31 floating
+# on an N part therefore costs the debug port, not just PC7.
+#
+# So the board ties pin 30 to GND and pin 31 to +3V3. On a non-N part those are
+# simply two unused GPIOs sitting on rails; STM32 I/Os come out of reset as analog
+# inputs, so nothing conflicts. FIRMWARE MUST NEVER CONFIGURE PC6/PC7 AS OUTPUTS -
+# driving them would short a GPIO to a rail.
+RESERVED_PINS = {
+    "PC6": ("GND",   "pin 30 = VSS on the STM32G0B1CBT6N variant"),
+    "PC7": ("+3V3",  "pin 31 = VDDIO2 on the STM32G0B1CBT6N variant"),
+}
 
 # ---------------------------------------------------------------------------
 # Datasheet reference data - STM32G0B1xB/xC/xE, DS13560 Rev 6.
@@ -115,6 +142,19 @@ IO_STRUCTURE = {
     "PA4": "TT_a", "PA5": "TT_ea", "PA6": "FT_ea", "PA7": "FT_a",
 }
 
-# Signals that must be on 5 V-tolerant pins (DRV8262 IPROPI clamps near
-# VREF ~3.3 V; tolerance stack can exceed a TT pin's 3.6 V abs max margin).
+# Keep the ISNS inputs on FT pins.
+#
+# NOTE: "FT" does NOT give these pins 5 V headroom here. DS13560 Table 21 note 3:
+# "When an FT_a pin is used by an analog peripheral such as ADC, the maximum VIN
+# is 4 V" - and "any other pin" is also 4.0 V. So in analog mode FT and TT share
+# the same 4.0 V absolute maximum, and this rule buys nothing on that front.
+#
+# What actually protects these pins is the DRV8262's internal clamp, which limits
+# VIPROPI with respect to VREF (datasheet 6.5.2). With R11/R12 = 10k/8.06k that is
+# ~2.23 V, far under 4.0 V. Do not raise VREF without rechecking this.
+#
+# The rule is kept because FT pins have no positive-injection path (Table 22:
+# injected current -5 mA / NA), so they degrade more gracefully if one of these
+# nets is ever reused as a digital input. Treat it as a preference, not a
+# safety margin.
 REQUIRE_5V_TOLERANT = {"A_ISNS", "B_ISNS", "C_ISNS", "D_ISNS"}
